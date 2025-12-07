@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alert Detail - {{ alert_id }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/vis-network@latest/dist/vis-network.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/vis-network@latest/dist/vis-network.min.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Alert Detail</h1>
+            <div class="header-actions">
+                <a href="/" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <div id="alert-info" class="alert-info-card">
+            <div class="loading">Loading alert details...</div>
+        </div>
+
+        <div class="detail-tabs">
+            <button class="tab-btn active" onclick="showTab('transactions')">Transaction History</button>
+            <button class="tab-btn" onclick="showTab('graph')">Network Graph</button>
+            <button class="tab-btn" onclick="showTab('narrative')">SAR Narrative</button>
+        </div>
+
+        <div id="tab-transactions" class="tab-content active">
+            <div class="transactions-container">
+                <table class="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Counterparty</th>
+                            <th>Country</th>
+                            <th>Method</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody">
+                        <tr><td colspan="6" class="loading">Loading transactions...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-graph" class="tab-content">
+            <div id="graph-container" style="width: 100%; height: 600px; border: 1px solid #ddd; border-radius: 4px;">
+                <div class="loading">Loading graph...</div>
+            </div>
+        </div>
+
+        <div id="tab-narrative" class="tab-content">
+            <div class="narrative-container">
+                <div class="narrative-actions">
+                    <button onclick="generateNarrative()" class="btn btn-primary">Generate Narrative</button>
+                    <button onclick="downloadNarrative()" class="btn btn-secondary">Download as TXT</button>
+                </div>
+                <pre id="narrative-content" class="narrative-text"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const alertId = '{{ alert_id }}';
+    </script>
+    <script src="{{ url_for('static', filename='js/alert_detail.js') }}"></script>
+</body>
+</html>
+

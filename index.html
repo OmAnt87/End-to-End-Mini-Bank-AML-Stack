@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AML Case Management - Alerts Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AML Case Management System</h1>
+            <div class="header-actions">
+                <button onclick="refreshData()" class="btn btn-primary">Refresh</button>
+                <button onclick="runMonitoring()" class="btn btn-secondary">Run Monitoring</button>
+            </div>
+        </header>
+
+        <div class="stats-dashboard">
+            <div class="stat-card">
+                <h3>Total Alerts</h3>
+                <p id="stat-total" class="stat-value">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Open Alerts</h3>
+                <p id="stat-open" class="stat-value">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Closed Alerts</h3>
+                <p id="stat-closed" class="stat-value">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Risk Score</h3>
+                <p id="stat-risk" class="stat-value">-</p>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="filter-status" onchange="loadAlerts()">
+                <option value="OPEN">Open Alerts</option>
+                <option value="CLOSED">Closed Alerts</option>
+                <option value="">All Alerts</option>
+            </select>
+            <select id="filter-type" onchange="loadAlerts()">
+                <option value="">All Types</option>
+                <option value="ANOMALY">Anomaly</option>
+                <option value="RULE_VIOLATION">Rule Violation</option>
+                <option value="GRAPH_PATTERN">Graph Pattern</option>
+            </select>
+        </div>
+
+        <div class="alerts-table-container">
+            <table class="alerts-table">
+                <thead>
+                    <tr>
+                        <th>Alert ID</th>
+                        <th>Customer</th>
+                        <th>Type</th>
+                        <th>Reason</th>
+                        <th>Risk Score</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="alerts-tbody">
+                    <tr>
+                        <td colspan="8" class="loading">Loading alerts...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button id="btn-prev" onclick="changePage(-1)" disabled>Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button id="btn-next" onclick="changePage(1)" disabled>Next</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
